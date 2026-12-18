@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Civil CAD Academy</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body data-require-auth>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Civil CAD Academy home">
+        <img class="logo__img" src="images/logo.jpg" alt="" width="48" height="48">
+        <span class="logo__words">
+          <span class="logo__text">Civil<span>CAD</span></span>
+          <span class="logo__sub">Academy</span>
+        </span>
+      </a>
+
+      <div class="overlay" id="overlay"></div>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <div class="nav__head">
+          <span class="logo__text">Civil<span>CAD</span></span>
+          <button class="nav__close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="programs.html" class="nav__link">Programs</a></li>
+          <li><a href="courses.html" class="nav__link">Courses</a></li>
+          <li><a href="diploma.html" class="nav__link">Diploma</a></li>
+          <li><a href="toolkit.html" class="nav__link">Pro Toolkit</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+        <div class="nav__mobile-actions">
+          <button class="btn btn--outline" data-logout><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchBar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a href="cart.html" class="icon-btn cart" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart__count">0</span>
+        </a>
+        <span class="header__divider" aria-hidden="true"></span>
+        <button class="btn btn--text header__btn" data-logout><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+      <form class="container search-bar__form" role="search" action="toolkit.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" name="q" placeholder="Search the Pro Toolkit..." aria-label="Search the Pro Toolkit">
+        <button type="submit" class="btn btn--primary">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <section class="page-hero page-hero--compact">
+      <div class="container page-hero__inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <span aria-current="page">My Account</span>
+        </nav>
+        <h1>My <span>Account</span></h1>
+        <p id="accountGreeting">Loading your account…</p>
+      </div>
+    </section>
+
+    <section class="account">
+      <div class="container account__grid">
+        <aside class="account__side">
+          <div class="account__user">
+            <span class="account__avatar" id="accountAvatar" aria-hidden="true">–</span>
+            <div>
+              <strong id="accountName">–</strong>
+              <span id="accountEmail"></span>
+            </div>
+          </div>
+          <nav class="account__nav" aria-label="Account">
+            <a href="#purchases"><i class="fa-solid fa-bag-shopping"></i> My purchases</a>
+            <a href="#profile"><i class="fa-regular fa-user"></i> Profile</a>
+            <a href="toolkit.html"><i class="fa-solid fa-toolbox"></i> Pro Toolkit</a>
+            <a href="contact.html"><i class="fa-solid fa-headset"></i> Help &amp; support</a>
+            <button type="button" data-logout><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+          </nav>
+        </aside>
+
+        <div class="account__main">
+          <section class="account__panel" id="purchases" aria-labelledby="purchasesTitle">
+            <div class="account__panel-head">
+              <h2 id="purchasesTitle">My purchases</h2>
+              <a href="toolkit.html" class="btn btn--outline btn--sm">Browse kits</a>
+            </div>
+            <p class="account__rules"><i class="fa-solid fa-circle-info"></i> Each purchase includes <strong>1 download</strong> and is valid for <strong>90 days</strong> from the purchase date.</p>
+            <ul class="purchase-list" id="purchaseList"></ul>
+            <div class="store__empty" id="purchaseEmpty" hidden>
+              <i class="fa-solid fa-bag-shopping"></i>
+              <h3>No purchases yet</h3>
+              <p>Kits and courses you buy will appear here.</p>
+              <a href="toolkit.html" class="btn btn--primary">Browse the Pro Toolkit</a>
+            </div>
+            <p class="order-form__msg" id="purchaseMsg" role="status" hidden></p>
+          </section>
+
+          <section class="account__panel" id="profile" aria-labelledby="profileTitle">
+            <h2 id="profileTitle">Profile</h2>
+            <form class="order-form account__form" id="profileForm">
+              <div class="book__row">
+                <label>
+                  Full name
+                  <input type="text" name="full_name" required autocomplete="name" maxlength="80">
+                </label>
+                <label>
+                  WhatsApp number
+                  <input type="tel" name="phone" required autocomplete="tel" pattern="[0-9+ ]{10,15}" title="Enter a 10–15 digit phone number">
+                </label>
+              </div>
+              <label>
+                Email
+                <input type="email" name="email" readonly>
+              </label>
+              <div class="account__form-actions">
+                <button type="submit" class="btn btn--primary">Save changes</button>
+                <button type="button" class="auth__link" id="changePasswordBtn">Send password reset email</button>
+              </div>
+              <p class="order-form__msg" id="profileMsg" role="status" hidden></p>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__accred">
+      <div class="container footer__accred-inner">
+        <span class="footer__accred-title">Accreditations &amp; Partnerships</span>
+        <ul class="accred-logos">
+          <li><img src="images/accreditations/msme.jpg" alt="MSME, Ministry of MSME, Govt. of India" width="320" height="176" loading="lazy"></li>
+          <li><img src="images/accreditations/iso.jpg" alt="ISO 9001:2015 certified" width="320" height="320" loading="lazy"></li>
+          <li><img src="images/accreditations/iaf.jpg" alt="IAF, International Accreditation Forum" width="320" height="320" loading="lazy"></li>
+          <li><img src="images/accreditations/skillindia.jpg" alt="Skill India" width="320" height="240" loading="lazy"></li>
+          <li><img src="images/accreditations/startupindia.jpg" alt="Startup India" width="320" height="111" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; <span id="year"></span> Civil CAD Academy. All rights reserved.</p>
+        <ul class="footer__legal">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

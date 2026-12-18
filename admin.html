@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Civil CAD Academy</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body class="admin-body" data-require-auth>
+
+  <div class="admin-gate" id="adminLoading">
+    <div class="admin-gate__box">
+      <i class="fa-solid fa-spinner fa-spin"></i>
+      <p>Checking admin access…</p>
+    </div>
+  </div>
+
+  <div class="admin-gate" id="adminDenied" hidden>
+    <div class="admin-gate__box">
+      <i class="fa-solid fa-lock"></i>
+      <h1>Access denied</h1>
+      <p id="adminDeniedText">This page is only for Civil CAD Academy administrators.</p>
+      <div class="admin-gate__actions">
+        <a href="index.html" class="btn btn--outline">Go to website</a>
+        <button type="button" class="btn btn--primary" data-logout>Log in as another user</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin" id="admin" hidden>
+    <aside class="admin__side" id="adminSide">
+      <a href="index.html" class="admin__brand">
+        <img src="images/logo.jpg" alt="" width="40" height="40">
+        <span>CivilCAD <small>Admin panel</small></span>
+      </a>
+      <nav class="admin__nav" aria-label="Admin">
+        <button type="button" data-tab="dashboard" class="is-active"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+        <button type="button" data-tab="orders"><i class="fa-solid fa-receipt"></i> Orders</button>
+        <button type="button" data-tab="customers"><i class="fa-solid fa-users"></i> Customers</button>
+        <button type="button" data-tab="purchases"><i class="fa-solid fa-key"></i> Purchases &amp; access</button>
+        <button type="button" data-tab="products"><i class="fa-solid fa-box-open"></i> Products</button>
+        <button type="button" data-tab="downloads"><i class="fa-solid fa-download"></i> Download log</button>
+        <button type="button" data-tab="activity"><i class="fa-solid fa-clock-rotate-left"></i> Admin activity</button>
+      </nav>
+      <div class="admin__side-foot">
+        <a href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> View website</a>
+        <a href="account.html"><i class="fa-regular fa-user"></i> My account</a>
+        <button type="button" data-logout><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+      </div>
+    </aside>
+    <div class="admin__overlay" id="adminOverlay"></div>
+
+    <main class="admin__main">
+      <header class="admin__top">
+        <button type="button" class="admin__menu" id="adminMenu" aria-label="Open menu" aria-controls="adminSide" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <h1 id="adminTitle">Dashboard</h1>
+        <div class="admin__top-actions">
+          <span class="admin__who" id="adminWho"></span>
+          <button type="button" class="btn btn--outline btn--sm" id="adminRefresh"><i class="fa-solid fa-rotate"></i> Refresh</button>
+        </div>
+      </header>
+
+      <!-- Dashboard -->
+      <section class="admin__panel" data-panel="dashboard">
+        <div class="admin-stats" id="statsGrid"></div>
+        <div class="admin__cols">
+          <div class="admin-card">
+            <h2>Sales, last 14 days</h2>
+            <div class="admin-chart" id="salesChart"></div>
+          </div>
+          <div class="admin-card">
+            <h2>Top products</h2>
+            <div class="admin-table-wrap"><table class="admin-table admin-table--compact" id="topProducts"></table></div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <h2>Recent orders</h2>
+            <button type="button" data-goto="orders">View all <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <div class="admin-table-wrap"><table class="admin-table" id="recentOrders"></table></div>
+        </div>
+      </section>
+
+      <!-- Orders -->
+      <section class="admin__panel" data-panel="orders" hidden>
+        <div class="admin-toolbar">
+          <input type="search" id="ordersSearch" placeholder="Search name, email, phone or order / payment ID" aria-label="Search orders">
+          <select id="ordersStatus" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="paid">Paid</option>
+            <option value="created">Pending</option>
+            <option value="failed">Failed</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <button type="button" class="btn btn--outline btn--sm" data-export="orders"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+        </div>
+        <p class="admin-note"><i class="fa-solid fa-circle-info"></i> "Refund" removes the customer's access here. Send the money back from your Razorpay dashboard.</p>
+        <div class="admin-table-wrap"><table class="admin-table" id="ordersTable"></table></div>
+      </section>
+
+      <!-- Customers -->
+      <section class="admin__panel" data-panel="customers" hidden>
+        <div class="admin-toolbar">
+          <input type="search" id="customersSearch" placeholder="Search name, email or phone" aria-label="Search customers">
+          <button type="button" class="btn btn--outline btn--sm" data-export="customers"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table" id="customersTable"></table></div>
+      </section>
+
+      <!-- Purchases -->
+      <section class="admin__panel" data-panel="purchases" hidden>
+        <div class="admin-toolbar">
+          <input type="search" id="purchasesSearch" placeholder="Search customer or product" aria-label="Search purchases">
+          <select id="purchasesFilter" aria-label="Filter purchases">
+            <option value="">All purchases</option>
+            <option value="active">Active, not downloaded</option>
+            <option value="used">Downloaded</option>
+            <option value="expired">Expired</option>
+            <option value="grant">Free (granted)</option>
+          </select>
+          <button type="button" class="btn btn--primary btn--sm" data-action="open-grant"><i class="fa-solid fa-gift"></i> Give free access</button>
+          <button type="button" class="btn btn--outline btn--sm" data-export="purchases"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table" id="purchasesTable"></table></div>
+      </section>
+
+      <!-- Products -->
+      <section class="admin__panel" data-panel="products" hidden>
+        <div class="admin-toolbar">
+          <input type="search" id="productsSearch" placeholder="Search products" aria-label="Search products">
+          <button type="button" class="btn btn--primary btn--sm" data-action="new-product"><i class="fa-solid fa-plus"></i> Add product</button>
+        </div>
+        <p class="admin-note"><i class="fa-solid fa-circle-info"></i> "File" is the path of the ZIP in your Cloudflare R2 bucket, e.g. <code>bbs-excel/BBS-Excel-Sheets.zip</code>. Products without a file can't be downloaded.</p>
+        <div class="admin-table-wrap"><table class="admin-table" id="productsTable"></table></div>
+      </section>
+
+      <!-- Downloads -->
+      <section class="admin__panel" data-panel="downloads" hidden>
+        <div class="admin-toolbar">
+          <input type="search" id="downloadsSearch" placeholder="Search customer, product or IP address" aria-label="Search downloads">
+        </div>
+        <div class="admin-table-wrap"><table class="admin-table" id="downloadsTable"></table></div>
+      </section>
+
+      <!-- Activity -->
+      <section class="admin__panel" data-panel="activity" hidden>
+        <div class="admin-table-wrap"><table class="admin-table" id="activityTable"></table></div>
+      </section>
+    </main>
+  </div>
+
+  <p class="admin-toast" id="adminToast" role="status" hidden></p>
+
+  <!-- Product editor -->
+  <dialog class="admin-dialog" id="productDialog" aria-labelledby="productDialogTitle">
+    <form class="order-form admin-form" id="productForm" method="dialog">
+      <div class="admin-dialog__head">
+        <h2 id="productDialogTitle">Product</h2>
+        <button type="button" class="admin-dialog__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="admin-dialog__body">
+        <label>
+          Product ID <small>(lowercase, numbers and dashes; matches the website)</small>
+          <input type="text" name="product_id" required pattern="[a-z0-9-]{2,60}" maxlength="60">
+        </label>
+        <label>
+          Title
+          <input type="text" name="title" required maxlength="120">
+        </label>
+        <div class="book__row">
+          <label>
+            Type
+            <select name="type">
+              <option value="kit">Kit</option>
+              <option value="course">Course</option>
+              <option value="diploma">Diploma</option>
+            </select>
+          </label>
+          <label>
+            Price (₹)
+            <input type="number" name="price_inr" required min="0" step="1">
+          </label>
+        </div>
+        <div class="book__row">
+          <label>
+            Access (days)
+            <input type="number" name="validity_days" required min="1" max="3650" step="1">
+          </label>
+          <label>
+            Downloads allowed
+            <input type="number" name="max_downloads" required min="1" max="20" step="1">
+          </label>
+        </div>
+        <label>
+          File in R2 <small>(optional)</small>
+          <input type="text" name="file_path" maxlength="300" placeholder="folder/File-Name.zip">
+        </label>
+        <label class="order-form__check">
+          <input type="checkbox" name="active">
+          <span>Active (visible and available to buy)</span>
+        </label>
+      </div>
+      <div class="admin-dialog__foot">
+        <button type="button" class="btn btn--outline btn--sm" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary btn--sm">Save product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Grant free access -->
+  <dialog class="admin-dialog" id="grantDialog" aria-labelledby="grantDialogTitle">
+    <form class="order-form admin-form" id="grantForm" method="dialog">
+      <div class="admin-dialog__head">
+        <h2 id="grantDialogTitle">Give free access</h2>
+        <button type="button" class="admin-dialog__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="admin-dialog__body">
+        <label>
+          Customer
+          <select name="user_id" required></select>
+        </label>
+        <label>
+          Product
+          <select name="product_id" required></select>
+        </label>
+        <label>
+          Access (days) <small>(leave empty to use the product's default)</small>
+          <input type="number" name="days" min="1" max="3650" step="1">
+        </label>
+      </div>
+      <div class="admin-dialog__foot">
+        <button type="button" class="btn btn--outline btn--sm" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary btn--sm"><i class="fa-solid fa-gift"></i> Give access</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Extend access -->
+  <dialog class="admin-dialog admin-dialog--small" id="extendDialog" aria-labelledby="extendDialogTitle">
+    <form class="order-form admin-form" id="extendForm" method="dialog">
+      <div class="admin-dialog__head">
+        <h2 id="extendDialogTitle">Extend access</h2>
+        <button type="button" class="admin-dialog__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="admin-dialog__body">
+        <p class="admin-muted" id="extendInfo"></p>
+        <input type="hidden" name="purchase_id">
+        <label>
+          Add days
+          <input type="number" name="days" required min="1" max="365" step="1" value="30">
+        </label>
+        <div class="admin-chips">
+          <button type="button" class="admin-btn" data-days="7">+7 days</button>
+          <button type="button" class="admin-btn" data-days="30">+30 days</button>
+          <button type="button" class="admin-btn" data-days="90">+90 days</button>
+        </div>
+      </div>
+      <div class="admin-dialog__foot">
+        <button type="button" class="btn btn--outline btn--sm" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary btn--sm"><i class="fa-solid fa-calendar-plus"></i> Extend</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Customer details -->
+  <dialog class="admin-dialog admin-dialog--wide" id="customerDialog" aria-labelledby="customerDialogTitle">
+    <div class="admin-dialog__head">
+      <h2 id="customerDialogTitle">Customer</h2>
+      <button type="button" class="admin-dialog__close" data-close aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="admin-dialog__body" id="customerDialogBody"></div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/admin.js?v=2"></script>
+</body>
+</html>

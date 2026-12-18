@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in or Create Account | Civil CAD Academy</title>
+  <meta name="description" content="Log in to your Civil CAD Academy account to access your purchases and downloads.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a1628">
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Civil CAD Academy home">
+        <img class="logo__img" src="images/logo.jpg" alt="" width="48" height="48">
+        <span class="logo__words">
+          <span class="logo__text">Civil<span>CAD</span></span>
+          <span class="logo__sub">Academy</span>
+        </span>
+      </a>
+
+      <div class="overlay" id="overlay"></div>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <div class="nav__head">
+          <span class="logo__text">Civil<span>CAD</span></span>
+          <button class="nav__close" id="navClose" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="programs.html" class="nav__link">Programs</a></li>
+          <li><a href="courses.html" class="nav__link">Courses</a></li>
+          <li><a href="diploma.html" class="nav__link">Diploma</a></li>
+          <li><a href="toolkit.html" class="nav__link">Pro Toolkit</a></li>
+          <li><a href="contact.html" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search" aria-expanded="false" aria-controls="searchBar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <a href="cart.html" class="icon-btn cart" aria-label="Cart">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span class="cart__count">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-bar" id="searchBar">
+      <form class="container search-bar__form" role="search" action="toolkit.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" name="q" placeholder="Search the Pro Toolkit..." aria-label="Search the Pro Toolkit">
+        <button type="submit" class="btn btn--primary">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="auth">
+      <div class="container auth__wrap">
+        <div class="auth__card">
+          <div class="auth__tabs" role="tablist" aria-label="Account">
+            <button class="auth__tab is-active" data-tab="login" role="tab" aria-selected="true">Log in</button>
+            <button class="auth__tab" data-tab="signup" role="tab" aria-selected="false">Create account</button>
+          </div>
+
+          <p class="auth__notice" id="authNotice" role="alert" hidden></p>
+
+          <!-- Log in -->
+          <form class="order-form auth__form" id="loginForm" data-panel="login">
+            <h1>Welcome back</h1>
+            <p class="auth__sub">Log in to access your purchases and downloads.</p>
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" maxlength="120">
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required autocomplete="current-password" minlength="8">
+            </label>
+            <button type="button" class="auth__link" data-tab="forgot">Forgot password?</button>
+            <button type="submit" class="btn btn--primary btn--lg order-form__submit">Log in</button>
+            <p class="auth__switch">New here? <button type="button" class="auth__link" data-tab="signup">Create an account</button></p>
+          </form>
+
+          <!-- Sign up -->
+          <form class="order-form auth__form" id="signupForm" data-panel="signup" hidden>
+            <h1>Create your account</h1>
+            <p class="auth__sub">It takes less than a minute.</p>
+            <label>
+              Full name
+              <input type="text" name="full_name" required autocomplete="name" maxlength="80">
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" maxlength="120">
+            </label>
+            <label>
+              WhatsApp number
+              <input type="tel" name="phone" required autocomplete="tel" pattern="[0-9+ ]{10,15}" placeholder="10-digit mobile number" title="Enter a 10–15 digit phone number">
+            </label>
+            <label>
+              Password <small>(at least 8 characters)</small>
+              <input type="password" name="password" required autocomplete="new-password" minlength="8">
+            </label>
+            <label class="order-form__check">
+              <input type="checkbox" required>
+              <span>I agree to the <a href="terms.html" target="_blank">Terms</a> and <a href="privacy.html" target="_blank">Privacy Policy</a></span>
+            </label>
+            <button type="submit" class="btn btn--primary btn--lg order-form__submit">Create account</button>
+            <p class="auth__switch">Already have an account? <button type="button" class="auth__link" data-tab="login">Log in</button></p>
+          </form>
+
+          <!-- Forgot password -->
+          <form class="order-form auth__form" id="forgotForm" data-panel="forgot" hidden>
+            <h1>Reset your password</h1>
+            <p class="auth__sub">Enter your email and we'll send you a link to set a new password.</p>
+            <label>
+              Email
+              <input type="email" name="email" required autocomplete="email" maxlength="120">
+            </label>
+            <button type="submit" class="btn btn--primary btn--lg order-form__submit">Send reset link</button>
+            <p class="auth__switch"><button type="button" class="auth__link" data-tab="login"><i class="fa-solid fa-arrow-left"></i> Back to log in</button></p>
+          </form>
+        </div>
+
+        <aside class="auth__aside">
+          <h2>Your account gives you</h2>
+          <ul>
+            <li><i class="fa-solid fa-bag-shopping"></i><div><strong>All purchases in one place</strong><p>See every kit and course you've bought.</p></div></li>
+            <li><i class="fa-solid fa-download"></i><div><strong>Secure downloads</strong><p>One download per purchase, through a private link.</p></div></li>
+            <li><i class="fa-regular fa-clock"></i><div><strong>90 days of access</strong><p>Track exactly how many days you have left.</p></div></li>
+            <li><i class="fa-solid fa-bolt"></i><div><strong>Faster checkout</strong><p>Your details are saved for next time.</p></div></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="footer__accred">
+      <div class="container footer__accred-inner">
+        <span class="footer__accred-title">Accreditations &amp; Partnerships</span>
+        <ul class="accred-logos">
+          <li><img src="images/accreditations/msme.jpg" alt="MSME, Ministry of MSME, Govt. of India" width="320" height="176" loading="lazy"></li>
+          <li><img src="images/accreditations/iso.jpg" alt="ISO 9001:2015 certified" width="320" height="320" loading="lazy"></li>
+          <li><img src="images/accreditations/iaf.jpg" alt="IAF, International Accreditation Forum" width="320" height="320" loading="lazy"></li>
+          <li><img src="images/accreditations/skillindia.jpg" alt="Skill India" width="320" height="240" loading="lazy"></li>
+          <li><img src="images/accreditations/startupindia.jpg" alt="Startup India" width="320" height="111" loading="lazy"></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>&copy; <span id="year"></span> Civil CAD Academy. All rights reserved.</p>
+        <ul class="footer__legal">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="refund.html">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/auth.js?v=2"></script>
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
