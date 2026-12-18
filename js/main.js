@@ -137,31 +137,60 @@ filterTabs.forEach((tab) => {
     });
 
     courseCards.forEach((card) => {
-      card.classList.toggle("is-hidden", filter !== "all" && card.dataset.level !== filter);
+      card.classList.toggle("is-hidden", filter !== "all" && card.dataset.cat !== filter);
     });
   });
 });
 
-/* ---------- Add to cart ---------- */
+/* ---------- Cart (saved in localStorage so it persists across pages) ---------- */
+const CART_KEY = "cca_cart";
 const cartLink = document.querySelector(".cart");
 const cartCount = document.querySelector(".cart__count");
-let cartItems = 0;
 
-document.querySelectorAll(".add-to-cart").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    if (btn.classList.contains("is-added")) return;
+function readCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
 
-    cartItems += 1;
-    cartCount.textContent = cartItems;
-    btn.classList.add("is-added");
-    btn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
-    btn.setAttribute("aria-label", `${btn.dataset.name} added to cart`);
+function markAdded(btn) {
+  btn.classList.add("is-added");
+  btn.innerHTML = '<i class="fa-solid fa-check"></i> Added';
+  btn.setAttribute("aria-label", `${btn.dataset.name} added to cart`);
+}
 
-    cartLink.classList.remove("bump");
-    void cartLink.offsetWidth; // restart the animation
-    cartLink.classList.add("bump");
+function syncCartUI() {
+  const cart = readCart();
+  cartCount.textContent = cart.length;
+  document.querySelectorAll(".add-to-cart").forEach((btn) => {
+    if (cart.includes(btn.dataset.id)) markAdded(btn);
   });
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".add-to-cart");
+  if (!btn || btn.classList.contains("is-added")) return;
+
+  const cart = readCart();
+  if (!cart.includes(btn.dataset.id)) cart.push(btn.dataset.id);
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  document.dispatchEvent(new CustomEvent("cart:changed"));
+
+  cartLink.classList.remove("bump");
+  void cartLink.offsetWidth; // restart the animation
+  cartLink.classList.add("bump");
 });
+
+// Any script that edits the cart dispatches "cart:changed"; other tabs fire "storage"
+document.addEventListener("cart:changed", syncCartUI);
+window.addEventListener("storage", (e) => {
+  if (e.key === CART_KEY) document.dispatchEvent(new CustomEvent("cart:changed"));
+});
+
+syncCartUI();
 
 /* ---------- Testimonials slider ---------- */
 const slider = document.querySelector(".slider");
@@ -273,13 +302,44 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   });
 }
 
+/* ---------- WhatsApp enquiry links ---------- */
+// TODO: replace with the academy's real WhatsApp number (country code, no + or spaces)
+const WHATSAPP_NUMBER = "910000000000";
+
+function applyWhatsApp(link) {
+  const message = link.dataset.wa || "Hi Civil CAD Academy, I'd like more details.";
+  link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  link.target = "_blank";
+  link.rel = "noopener";
+}
+
+document.querySelectorAll("[data-wa]").forEach(applyWhatsApp);
+
+// Pages that render cards with JS (e.g. toolkit.html) fire this after each render
+document.addEventListener("kits:rendered", () => {
+  document.querySelectorAll("[data-wa]").forEach(applyWhatsApp);
+  syncCartUI();
+});
+
+/* ---------- Next batch date (batches start on the 1st & 15th) ---------- */
+const today = new Date();
+const nextBatch =
+  today.getDate() < 15
+    ? new Date(today.getFullYear(), today.getMonth(), 15)
+    : new Date(today.getFullYear(), today.getMonth() + 1, 1);
+const nextBatchText = nextBatch.toLocaleDateString("en-IN", { day: "numeric", month: "long" });
+
+document.querySelectorAll("[data-next-batch]").forEach((el) => {
+  el.textContent = nextBatchText;
+});
+
 /* ---------- Footer ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const newsletterForm = document.getElementById("newsletterForm");
 const newsletterMsg = document.getElementById("newsletterMsg");
 
-newsletterForm.addEventListener("submit", (e) => {
+newsletterForm?.addEventListener("submit", (e) => {
   e.preventDefault();
   // TODO: connect to your email service / backend
   newsletterMsg.textContent = "Thanks for subscribing! Check your inbox soon.";
