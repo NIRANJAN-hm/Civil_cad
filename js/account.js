@@ -34,6 +34,7 @@ function purchaseHTML(p) {
   const daysLeft = Math.max(0, Math.ceil((expires - Date.now()) / DAY_MS));
   const downloadsLeft = Math.max(0, p.max_downloads - p.download_count);
   const title = escapeHTML(p.products?.title ?? p.product_id);
+  const isKit = (p.products?.type ?? "kit") === "kit";
 
   const status = expired
     ? '<span class="pill pill--expired">Expired</span>'
@@ -42,18 +43,24 @@ function purchaseHTML(p) {
   let action;
   if (expired) {
     action = '<button class="btn btn--outline btn--sm" disabled>Access ended</button>';
+  } else if (!isKit) {
+    action = '<button class="btn btn--outline btn--sm" disabled><i class="fa-solid fa-check"></i> Enrolled</button>';
   } else if (downloadsLeft === 0) {
     action = '<button class="btn btn--outline btn--sm" disabled><i class="fa-solid fa-check"></i> Downloaded</button>';
   } else {
     action = `<button class="btn btn--primary btn--sm" data-download="${escapeHTML(p.id)}"><i class="fa-solid fa-download"></i> Download</button>`;
   }
 
+  const detail = isKit
+    ? `${downloadsLeft} of ${p.max_downloads} download left`
+    : "We'll WhatsApp you the access details";
+
   return `
     <li class="purchase${expired ? " purchase--expired" : ""}">
-      <span class="product-card__icon"><i class="fa-solid fa-file-arrow-down"></i></span>
+      <span class="product-card__icon"><i class="fa-solid ${isKit ? "fa-file-arrow-down" : "fa-graduation-cap"}"></i></span>
       <div class="purchase__info">
         <h3>${title}</h3>
-        <p>Bought ${formatDate(p.purchased_at)} · Valid until ${formatDate(p.expires_at)} · ${downloadsLeft} of ${p.max_downloads} download left</p>
+        <p>Bought ${formatDate(p.purchased_at)} · Valid until ${formatDate(p.expires_at)} · ${detail}</p>
       </div>
       <div class="purchase__actions">${status}${action}</div>
     </li>`;
@@ -97,6 +104,11 @@ async function loadAccount() {
   }
 
   await loadPurchases();
+
+  if (new URLSearchParams(location.search).has("paid")) {
+    showMessage(purchaseMsg, "Payment successful. Thank you! Your new purchases are listed above.");
+    history.replaceState(null, "", "account.html");
+  }
 }
 
 purchaseList.addEventListener("click", async (e) => {

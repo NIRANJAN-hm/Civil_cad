@@ -181,7 +181,7 @@ const KITS = [
       "Ready sample proposal",
     ],
     formats: ["Editable"],
-    price: null,
+    price: 500,
     mrp: null,
   },
   {
@@ -303,6 +303,8 @@ const KITS = [
     cat: "guides",
     audience: "interior",
     icon: "fa-ruler-combined",
+    badge: "Featured",
+    featured: true,
     desc: "A 38+ page handbook of standard room, furniture and fixture dimensions.",
     includes: [
       "Room-wise standard dimensions",
@@ -460,7 +462,7 @@ const KITS = [
       "Bonus material library",
     ],
     formats: ["SKP"],
-    price: null,
+    price: 500,
     mrp: null,
   },
   {
@@ -498,10 +500,15 @@ const KITS = [
       "Material, quantity & cost calculators",
     ],
     formats: ["Bundle"],
-    price: null,
+    price: 500,
     mrp: null,
   },
 ];
+
+// Every ₹500 kit shows ₹3,000 as its struck-out original price
+KITS.forEach((kit) => {
+  if (kit.price === 500) kit.mrp = 3000;
+});
 
 const CATEGORIES = [
   { id: "all", label: "All Kits" },
@@ -552,13 +559,14 @@ function buyButtonHTML(kit) {
 }
 
 function cardHTML(kit) {
-  const featured = kit.badge === "Best Value" ? " product-card--featured" : "";
+  const featured = kit.featured ? " product-card--featured" : "";
   const ribbon = kit.badge
     ? `<span class="product-card__ribbon${kit.badge === "Bundle" ? " product-card__ribbon--new" : ""}">${kit.badge}</span>`
     : "";
 
   return `
     <article class="product-card${featured}">
+      <img class="product-card__media" src="images/toolkit/thumbs/${kit.id}.jpg" alt="" width="640" height="262" loading="lazy" data-details="${kit.id}">
       ${ribbon}
       <div class="product-card__head">
         <span class="product-card__icon"><i class="fa-solid ${kit.icon}"></i></span>
@@ -601,6 +609,7 @@ function render() {
       (!q || [k.title, k.desc, ...k.includes, ...k.formats].join(" ").toLowerCase().includes(q))
   );
 
+  if (state.sort === "featured") list = [...list].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   if (state.sort === "price-asc") list = [...list].sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
   if (state.sort === "price-desc") list = [...list].sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
   if (state.sort === "name") list = [...list].sort((a, b) => a.title.localeCompare(b.title));
@@ -613,6 +622,7 @@ function render() {
 
 function openDialog(kit) {
   dialogBody.innerHTML = `
+    <img class="kit-dialog__banner" src="images/toolkit/${kit.id}.jpg" alt="${kit.title}: what's included" width="1400" height="574">
     <div class="kit-dialog__head">
       <span class="product-card__icon"><i class="fa-solid ${kit.icon}"></i></span>
       <div>

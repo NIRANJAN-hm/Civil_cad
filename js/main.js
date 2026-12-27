@@ -192,6 +192,40 @@ window.addEventListener("storage", (e) => {
 
 syncCartUI();
 
+/* ---------- Homepage hero photo slideshow ---------- */
+const heroSlides = document.querySelectorAll(".hero__slide");
+const heroDots = document.querySelectorAll(".hero__dot");
+
+if (heroSlides.length > 1) {
+  let current = 0;
+  let timer;
+
+  const showSlide = (index) => {
+    current = index;
+    heroSlides.forEach((slide, i) => slide.classList.toggle("is-active", i === index));
+    heroDots.forEach((dot, i) => {
+      dot.classList.toggle("is-active", i === index);
+      if (i === index) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+
+  const startAutoplay = () => {
+    if (reduceMotion) return;
+    clearInterval(timer);
+    timer = setInterval(() => showSlide((current + 1) % heroSlides.length), 5000);
+  };
+
+  heroDots.forEach((dot, i) =>
+    dot.addEventListener("click", () => {
+      showSlide(i);
+      startAutoplay();
+    })
+  );
+
+  startAutoplay();
+}
+
 /* ---------- Testimonials slider ---------- */
 const slider = document.querySelector(".slider");
 
@@ -271,7 +305,7 @@ if (slider) {
 /* ---------- Scroll reveal ---------- */
 if ("IntersectionObserver" in window && !reduceMotion) {
   const revealTargets = document.querySelectorAll(
-    ".section__head, .category-card, .course-card, .product-card, .feature-card, .step, .slider"
+    ".section__head, .category-card, .course-card, .product-card, .feature-card, .step, .slider, .review-card"
   );
 
   const revealObserver = new IntersectionObserver(
@@ -304,7 +338,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 
 /* ---------- WhatsApp enquiry links ---------- */
 // TODO: replace with the academy's real WhatsApp number (country code, no + or spaces)
-const WHATSAPP_NUMBER = "910000000000";
+const WHATSAPP_NUMBER = "918088200398";
 
 function applyWhatsApp(link) {
   const message = link.dataset.wa || "Hi Civil CAD Academy, I'd like more details.";
