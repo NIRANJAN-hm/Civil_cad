@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
   <div class="topbar">
     <div class="container topbar__inner">
       <div class="topbar__contact">
+        <a href="tel:+918088200398"><i class="fa-solid fa-phone"></i> <span>+91 80882 00398</span></a>
         <a href="mailto:civilcadacademy2026@gmail.com"><i class="fa-solid fa-envelope"></i> <span>civilcadacademy2026@gmail.com</span></a>
         <span><i class="fa-solid fa-location-dot"></i> Ballari, Karnataka</span>
       </div>
@@ -33,7 +34,7 @@
       </p>
       <div class="topbar__social">
         <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.instagram.com/civilcadacademy26/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
       </div>
@@ -61,39 +62,9 @@
 
         <ul class="nav__list">
           <li><a href="index.html" class="nav__link active">Home</a></li>
-          <li class="nav__item--dropdown">
-            <button class="nav__link nav__dropdown-toggle" aria-expanded="false">
-              Programs <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <ul class="dropdown">
-              <li class="dropdown__group"><a href="programs.html#offline">Offline Programs <span>View all</span></a></li>
-              <li><a href="programs.html#interior-design"><i class="fa-solid fa-couch"></i> Interior Design</a></li>
-              <li><a href="programs.html#building-mastery"><i class="fa-solid fa-helmet-safety"></i> Building Mastery</a></li>
-              <li><a href="programs.html#estimation"><i class="fa-solid fa-calculator"></i> Estimation</a></li>
-              <li><a href="programs.html#quantity-surveying"><i class="fa-solid fa-ruler-combined"></i> Quantity Surveying</a></li>
-              <li><a href="programs.html#total-station"><i class="fa-solid fa-location-crosshairs"></i> Total Station</a></li>
-              <li><a href="programs.html#dgps"><i class="fa-solid fa-satellite-dish"></i> DGPS</a></li>
-              <li><a href="programs.html#project-management"><i class="fa-solid fa-diagram-project"></i> Construction Project Management</a></li>
-              <li class="dropdown__group dropdown__group--online"><a href="programs.html#online">Online Programs <span>View all</span></a></li>
-              <li><a href="programs.html#bim"><i class="fa-solid fa-cubes"></i> BIM</a></li>
-            </ul>
-          </li>
-          <li class="nav__item--dropdown">
-            <button class="nav__link nav__dropdown-toggle" aria-expanded="false">
-              Courses <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <ul class="dropdown">
-              <li><a href="courses.html#autocad"><i class="fa-solid fa-compass-drafting"></i> AutoCAD</a></li>
-              <li><a href="courses.html#sketchup"><i class="fa-solid fa-cube"></i> SketchUp Pro</a></li>
-              <li><a href="courses.html#enscape"><i class="fa-solid fa-eye"></i> Enscape</a></li>
-              <li><a href="courses.html#lumion"><i class="fa-solid fa-sun"></i> Lumion</a></li>
-              <li><a href="courses.html#etabs"><i class="fa-solid fa-city"></i> ETABS</a></li>
-              <li><a href="courses.html#staad"><i class="fa-solid fa-cubes"></i> STAAD.Pro</a></li>
-              <li><a href="courses.html#tekla"><i class="fa-solid fa-industry"></i> Tekla Structures</a></li>
-              <li><a href="courses.html#primavera"><i class="fa-solid fa-diagram-project"></i> Primavera P6</a></li>
-            </ul>
-          </li>
-          <li><a href="diploma.html" class="nav__link">Diploma</a></li>
+          <li><a href="about.html" class="nav__link">About</a></li>
+          <li><a href="courses.html" class="nav__link">Courses</a></li>
+          <li><a href="programs.html" class="nav__link">Offline &amp; Online Courses</a></li>
           <li><a href="toolkit.html" class="nav__link">Pro Toolkit</a></li>
           <li><a href="contact.html" class="nav__link">Contact</a></li>
         </ul>
@@ -134,147 +105,70 @@
   <main class="main">
 
     <!-- ========== HERO ========== -->
-    <section class="hero">
+    <section class="hero hero--slides">
+      <div class="hero__slides" aria-hidden="true">
+        <img class="hero__slide is-active" src="images/hero/construction-site.jpg" alt="" width="1600" height="900" fetchpriority="high">
+        <img class="hero__slide" src="images/hero/apartment-building.jpg" alt="" width="1600" height="900" loading="lazy">
+        <img class="hero__slide" src="images/hero/modern-villa.jpg" alt="" width="1600" height="900" loading="lazy">
+      </div>
+
       <div class="container hero__inner">
         <div class="hero__content">
-          <a href="#programs" class="hero__badge">
-            <span class="hero__badge-tag">Admissions open</span>
-            Next batch: <span data-next-batch>1st &amp; 15th</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
           <h1 class="hero__title">
-            Learn Civil &amp; Interior Design <span>From CAD to Construction</span>
+            Welcome to Civil CAD Academy <span>We Build Civil Engineers.</span>
           </h1>
+          <p class="hero__lead">We Don't Just Teach Software. We Build Careers.</p>
           <p class="hero__text">
-            Classroom programs in Ballari, pre-recorded software courses in Kannada &amp; English, and
-            a Pro Toolkit of ready-to-use sheets, drawings &amp; guides — everything you need to become job-ready.
+            Empowering the next generation of Civil Engineers through professional training,
+            practical knowledge and industry-ready skills.
           </p>
 
-          <div class="hero__cta">
-            <a href="#programs" class="btn btn--primary btn--lg">Explore Programs <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="#toolkit" class="btn btn--ghost btn--lg"><i class="fa-solid fa-toolbox"></i> Pro Toolkit</a>
-          </div>
-
-          <ul class="hero__points">
-            <li><i class="fa-solid fa-language"></i> Kannada &amp; English</li>
-            <li><i class="fa-solid fa-person-digging"></i> Real project training</li>
-            <li><i class="fa-solid fa-certificate"></i> Certificate on completion</li>
+          <ul class="hero__tags">
+            <li>CAD &amp; BIM</li>
+            <li>Site Engineering</li>
+            <li>Construction</li>
           </ul>
-        </div>
 
-        <div class="hero__visual">
-          <div class="cad-window">
-            <div class="cad-window__bar">
-              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <p>Residential_Building.dwg</p>
-            </div>
-            <svg class="blueprint" viewBox="0 0 400 300" role="img" aria-label="Blueprint drawing of a structural building frame">
-              <defs>
-                <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M20 0H0V20" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
-                </pattern>
-              </defs>
-              <rect width="400" height="300" fill="url(#bpGrid)" />
-
-              <line class="bp-ground" x1="40" y1="250" x2="360" y2="250" />
-              <g class="bp-footing">
-                <rect x="68" y="250" width="24" height="10" />
-                <rect x="148" y="250" width="24" height="10" />
-                <rect x="228" y="250" width="24" height="10" />
-                <rect x="308" y="250" width="24" height="10" />
-              </g>
-
-              <g class="bp-draw">
-                <line pathLength="1" x1="80" y1="250" x2="80" y2="70" />
-                <line pathLength="1" x1="160" y1="250" x2="160" y2="70" />
-                <line pathLength="1" x1="240" y1="250" x2="240" y2="70" />
-                <line pathLength="1" x1="320" y1="250" x2="320" y2="70" />
-                <line pathLength="1" x1="80" y1="190" x2="320" y2="190" />
-                <line pathLength="1" x1="80" y1="130" x2="320" y2="130" />
-                <line pathLength="1" x1="80" y1="70" x2="320" y2="70" />
-                <polyline pathLength="1" points="80,70 200,30 320,70" />
-                <polyline pathLength="1" points="160,70 200,30 240,70" />
-              </g>
-
-              <g class="bp-brace">
-                <line pathLength="1" x1="160" y1="250" x2="240" y2="190" />
-                <line pathLength="1" x1="240" y1="250" x2="160" y2="190" />
-                <line pathLength="1" x1="160" y1="130" x2="240" y2="70" />
-                <line pathLength="1" x1="240" y1="130" x2="160" y2="70" />
-              </g>
-
-              <g class="bp-nodes">
-                <circle cx="80" cy="190" r="3.5" /><circle cx="160" cy="190" r="3.5" />
-                <circle cx="240" cy="190" r="3.5" /><circle cx="320" cy="190" r="3.5" />
-                <circle cx="80" cy="130" r="3.5" /><circle cx="160" cy="130" r="3.5" />
-                <circle cx="240" cy="130" r="3.5" /><circle cx="320" cy="130" r="3.5" />
-                <circle cx="80" cy="70" r="3.5" /><circle cx="160" cy="70" r="3.5" />
-                <circle cx="240" cy="70" r="3.5" /><circle cx="320" cy="70" r="3.5" />
-                <circle cx="200" cy="30" r="3.5" />
-              </g>
-
-              <g class="bp-dim">
-                <line x1="80" y1="278" x2="320" y2="278" />
-                <line x1="80" y1="272" x2="80" y2="284" />
-                <line x1="320" y1="272" x2="320" y2="284" />
-                <text x="200" y="294" text-anchor="middle">12.0 m</text>
-                <line x1="350" y1="70" x2="350" y2="250" />
-                <line x1="344" y1="70" x2="356" y2="70" />
-                <line x1="344" y1="250" x2="356" y2="250" />
-                <text x="364" y="164" text-anchor="middle" transform="rotate(90 364 160)">9.0 m</text>
-              </g>
-            </svg>
-          </div>
-
-          <div class="float-card float-card--top">
-            <span class="float-card__icon"><i class="fa-regular fa-calendar-check"></i></span>
-            <div>
-              <strong>New Batch</strong>
-              <small>1st &amp; 15th every month</small>
-            </div>
-          </div>
-
-          <div class="float-card float-card--bottom">
-            <span class="float-card__icon float-card__icon--green"><i class="fa-solid fa-language"></i></span>
-            <div>
-              <strong>Kannada &amp; English</strong>
-              <small>Classroom &amp; recorded</small>
-            </div>
+          <div class="hero__cta">
+            <a href="courses.html" class="btn btn--primary btn--lg">Explore Courses <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="#contact" class="btn btn--ghost btn--lg">Enroll Now</a>
           </div>
         </div>
+      </div>
+
+      <div class="hero__dots" role="group" aria-label="Background photos">
+        <button type="button" class="hero__dot is-active" aria-label="Photo 1" aria-current="true"></button>
+        <button type="button" class="hero__dot" aria-label="Photo 2"></button>
+        <button type="button" class="hero__dot" aria-label="Photo 3"></button>
       </div>
     </section>
 
     <!-- ========== STATS ========== -->
-    <section class="stats" aria-label="What we offer">
+    <section class="stats" aria-label="Our achievements">
       <div class="container">
-        <ul class="stats__grid">
+        <ul class="stats__grid stats__grid--3">
           <li class="stat">
-            <span class="stat__icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+            <span class="stat__icon"><i class="fa-solid fa-briefcase"></i></span>
             <div>
-              <strong><span class="counter" data-target="8">8</span></strong>
-              <p>Classroom Programs</p>
+              <strong><span class="counter" data-target="100">100</span>%</strong>
+              <p>Job Assistance</p>
+              <small>Career guidance &amp; placement support</small>
             </div>
           </li>
           <li class="stat">
-            <span class="stat__icon"><i class="fa-solid fa-circle-play"></i></span>
+            <span class="stat__icon"><i class="fa-regular fa-calendar-check"></i></span>
             <div>
-              <strong><span class="counter" data-target="8">8</span></strong>
-              <p>Recorded Courses</p>
+              <strong><span class="counter" data-target="10">10</span>+</strong>
+              <p>Years Experience</p>
+              <small>Learn from experienced industry professionals</small>
             </div>
           </li>
           <li class="stat">
-            <span class="stat__icon"><i class="fa-solid fa-laptop-code"></i></span>
+            <span class="stat__icon"><i class="fa-solid fa-trophy"></i></span>
             <div>
-              <strong><span class="counter" data-target="12">12</span></strong>
-              <p>Software in Diploma</p>
-            </div>
-          </li>
-          <li class="stat">
-            <span class="stat__icon"><i class="fa-solid fa-toolbox"></i></span>
-            <div>
-              <strong><span class="counter" data-target="27">27</span></strong>
-              <p>Pro Toolkit Kits</p>
+              <strong><span class="counter" data-target="1000">1,000</span>+</strong>
+              <p>Successful Alumni</p>
+              <small>Building careers in the construction industry</small>
             </div>
           </li>
         </ul>
@@ -285,13 +179,38 @@
     <section class="accred" aria-labelledby="accredTitle">
       <div class="container">
         <p class="trust__title" id="accredTitle">Accreditations &amp; Partnerships</p>
-        <ul class="accred-logos">
-          <li><img src="images/accreditations/msme.jpg" alt="MSME, Ministry of MSME, Govt. of India" width="320" height="176" loading="lazy"></li>
-          <li><img src="images/accreditations/iso.jpg" alt="ISO 9001:2015 certified" width="320" height="320" loading="lazy"></li>
-          <li><img src="images/accreditations/iaf.jpg" alt="IAF, International Accreditation Forum" width="320" height="320" loading="lazy"></li>
-          <li><img src="images/accreditations/skillindia.jpg" alt="Skill India" width="320" height="240" loading="lazy"></li>
-          <li><img src="images/accreditations/startupindia.jpg" alt="Startup India" width="320" height="111" loading="lazy"></li>
-        </ul>
+        <div class="marquee marquee--logos">
+          <div class="marquee__track">
+            <ul class="marquee__group accred-logos">
+              <li><img src="images/accreditations/msme.jpg" alt="MSME, Ministry of MSME, Govt. of India" width="320" height="176"></li>
+              <li><img src="images/accreditations/iso.jpg" alt="ISO 9001:2015 certified" width="320" height="320"></li>
+              <li><img src="images/accreditations/iaf.jpg" alt="IAF, International Accreditation Forum" width="320" height="320"></li>
+              <li><img src="images/accreditations/skillindia.jpg" alt="Skill India" width="320" height="240"></li>
+              <li><img src="images/accreditations/startupindia.jpg" alt="Startup India" width="320" height="111"></li>
+            </ul>
+            <ul class="marquee__group accred-logos" aria-hidden="true">
+              <li><img src="images/accreditations/msme.jpg" alt="" width="320" height="176"></li>
+              <li><img src="images/accreditations/iso.jpg" alt="" width="320" height="320"></li>
+              <li><img src="images/accreditations/iaf.jpg" alt="" width="320" height="320"></li>
+              <li><img src="images/accreditations/skillindia.jpg" alt="" width="320" height="240"></li>
+              <li><img src="images/accreditations/startupindia.jpg" alt="" width="320" height="111"></li>
+            </ul>
+            <ul class="marquee__group accred-logos" aria-hidden="true">
+              <li><img src="images/accreditations/msme.jpg" alt="" width="320" height="176"></li>
+              <li><img src="images/accreditations/iso.jpg" alt="" width="320" height="320"></li>
+              <li><img src="images/accreditations/iaf.jpg" alt="" width="320" height="320"></li>
+              <li><img src="images/accreditations/skillindia.jpg" alt="" width="320" height="240"></li>
+              <li><img src="images/accreditations/startupindia.jpg" alt="" width="320" height="111"></li>
+            </ul>
+            <ul class="marquee__group accred-logos" aria-hidden="true">
+              <li><img src="images/accreditations/msme.jpg" alt="" width="320" height="176"></li>
+              <li><img src="images/accreditations/iso.jpg" alt="" width="320" height="320"></li>
+              <li><img src="images/accreditations/iaf.jpg" alt="" width="320" height="320"></li>
+              <li><img src="images/accreditations/skillindia.jpg" alt="" width="320" height="240"></li>
+              <li><img src="images/accreditations/startupindia.jpg" alt="" width="320" height="111"></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -304,129 +223,30 @@
             <ul class="marquee__group">
               <li><i class="fa-solid fa-compass-drafting"></i> AutoCAD</li>
               <li><i class="fa-solid fa-cube"></i> SketchUp</li>
-              <li><i class="fa-solid fa-shapes"></i> 3ds Max</li>
-              <li><i class="fa-solid fa-lightbulb"></i> V-Ray</li>
               <li><i class="fa-solid fa-eye"></i> Enscape</li>
               <li><i class="fa-solid fa-sun"></i> Lumion</li>
-              <li><i class="fa-solid fa-building"></i> Revit</li>
               <li><i class="fa-solid fa-city"></i> ETABS</li>
               <li><i class="fa-solid fa-cubes"></i> STAAD.Pro</li>
               <li><i class="fa-solid fa-industry"></i> Tekla</li>
               <li><i class="fa-solid fa-diagram-project"></i> Primavera P6</li>
               <li><i class="fa-solid fa-list-check"></i> MS Project</li>
-              <li><i class="fa-solid fa-image"></i> Photoshop</li>
               <li><i class="fa-solid fa-location-crosshairs"></i> Total Station</li>
               <li><i class="fa-solid fa-satellite-dish"></i> DGPS</li>
             </ul>
             <ul class="marquee__group" aria-hidden="true">
               <li><i class="fa-solid fa-compass-drafting"></i> AutoCAD</li>
               <li><i class="fa-solid fa-cube"></i> SketchUp</li>
-              <li><i class="fa-solid fa-shapes"></i> 3ds Max</li>
-              <li><i class="fa-solid fa-lightbulb"></i> V-Ray</li>
               <li><i class="fa-solid fa-eye"></i> Enscape</li>
               <li><i class="fa-solid fa-sun"></i> Lumion</li>
-              <li><i class="fa-solid fa-building"></i> Revit</li>
               <li><i class="fa-solid fa-city"></i> ETABS</li>
               <li><i class="fa-solid fa-cubes"></i> STAAD.Pro</li>
               <li><i class="fa-solid fa-industry"></i> Tekla</li>
               <li><i class="fa-solid fa-diagram-project"></i> Primavera P6</li>
               <li><i class="fa-solid fa-list-check"></i> MS Project</li>
-              <li><i class="fa-solid fa-image"></i> Photoshop</li>
               <li><i class="fa-solid fa-location-crosshairs"></i> Total Station</li>
               <li><i class="fa-solid fa-satellite-dish"></i> DGPS</li>
             </ul>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== PROGRAMS (OFFLINE & ONLINE) ========== -->
-    <section class="section categories" id="programs" aria-labelledby="programsTitle">
-      <div class="container">
-        <div class="section__head">
-          <span class="section__tag">Offline &amp; Online Programs</span>
-          <h2 class="section__title" id="programsTitle">Job-Ready <span>Training Programs</span></h2>
-          <p class="section__text">Hands-on classroom and field training at our Ballari centre, plus live online programs. Taught in Kannada &amp; English, with real projects from day one.</p>
-        </div>
-
-        <div class="categories__grid">
-          <a href="programs.html#interior-design" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-couch"></i></span>
-            <h3>Interior Design</h3>
-            <p>Design concepts, 2D drafting, 3D modelling, realistic rendering and live residential &amp; commercial projects.</p>
-            <div class="program-card__tags"><span>AutoCAD</span><span>3ds Max</span><span>V-Ray</span><span>SketchUp</span><span>Photoshop</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#building-mastery" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-helmet-safety"></i></span>
-            <h3>Building Mastery</h3>
-            <p>Quantity surveying, billing, rate analysis, BBS and BOQ — plus start-to-finish building construction works.</p>
-            <div class="program-card__tags"><span>QS</span><span>Billing</span><span>Rate Analysis</span><span>BBS</span><span>BOQ</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#estimation" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-calculator"></i></span>
-            <h3>Estimation</h3>
-            <p>Manual &amp; Excel-based quantity takeoff, cost estimation, rate analysis and cost control on real case studies.</p>
-            <div class="program-card__tags"><span>BOQ</span><span>CPWD DSR</span><span>IS Codes</span><span>Excel</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#quantity-surveying" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-ruler-combined"></i></span>
-            <h3>Quantity Surveying</h3>
-            <p>Take-off &amp; estimation, billing &amp; cost control, contracts, tendering, procurement and professional reports.</p>
-            <div class="program-card__tags"><span>Excel</span><span>Planswift</span><span>Bluebeam</span><span>Contracts</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#total-station" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-location-crosshairs"></i></span>
-            <h3>Total Station</h3>
-            <p>Instrument setup, angle &amp; distance measurement, setting out, topographic survey and data transfer to PC.</p>
-            <div class="program-card__tags"><span>Field Training</span><span>Setting Out</span><span>Topo Survey</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#dgps" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-satellite-dish"></i></span>
-            <h3>DGPS</h3>
-            <p>DGPS / GNSS fundamentals, real-time field data collection, post-processing and professional reports.</p>
-            <div class="program-card__tags"><span>GNSS</span><span>Field Projects</span><span>Post-processing</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#project-management" class="category-card">
-            <span class="program-card__mode">Offline</span>
-            <span class="category-card__icon"><i class="fa-solid fa-diagram-project"></i></span>
-            <h3>Construction Project Management</h3>
-            <p>Planning, scheduling, progress tracking, resource &amp; cost control with EVM reports and dashboards.</p>
-            <div class="program-card__tags"><span>Primavera P6</span><span>MS Project</span><span>EVM</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-
-          <a href="programs.html#bim" class="category-card">
-            <span class="program-card__mode program-card__mode--online">Online</span>
-            <span class="category-card__icon"><i class="fa-solid fa-cubes"></i></span>
-            <h3>BIM Program</h3>
-            <p>Revit modelling, clash detection, quantity takeoff, 4D/5D planning and BIM standards (BEP, LOD, IFC).</p>
-            <div class="program-card__tags"><span>Revit</span><span>4D / 5D BIM</span><span>Clash Detection</span></div>
-            <span class="category-card__meta">View syllabus <i class="fa-solid fa-arrow-right"></i></span>
-          </a>
-        </div>
-
-        <div class="batch-strip">
-          <span><i class="fa-regular fa-calendar-check"></i>New batch every month on the <strong>1st &amp; 15th</strong></span>
-          <span><i class="fa-solid fa-hourglass-half"></i>Next batch: <strong data-next-batch>1st &amp; 15th</strong></span>
-          <a href="programs.html#book" class="btn btn--primary btn--sm">Book Your Seat</a>
         </div>
       </div>
     </section>
@@ -450,168 +270,171 @@
         <div class="courses__grid" id="coursesGrid">
           <article class="course-card" data-cat="design" style="--c: #f97316;">
             <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/autocad.jpg" alt="" width="800" height="500" loading="lazy">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/autocad.jpg" alt="" width="640" height="262" loading="lazy">
               <span class="course-card__level">Basic to Advanced</span>
               <span class="course-card__tool">AutoCAD</span>
             </div>
             <div class="course-card__body">
               <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
               <h3 class="course-card__title">AutoCAD for Civil, Architecture &amp; Interiors</h3>
-              <ul class="course-card__topics"><li>2D Drafting</li><li>Floor Plans</li><li>Elevations &amp; Sections</li><li>Working Drawings</li><li>Plotting</li></ul>
+              <ul class="course-card__topics"><li>Drawing &amp; Editing</li><li>Layers &amp; Blocks</li><li>2D Drafting &amp; Detailing</li><li>3D Modeling</li><li>Layouts &amp; Plotting</li></ul>
               <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
                 <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
               </ul>
               <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the AutoCAD recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+                <div class="price__enquire"><small>Course fee</small><strong>₹1,500 <del>₹10,000</del></strong></div>
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-id="course-autocad" data-name="AutoCAD Course"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-cat="design" style="--c: #ef4444;">
             <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/sketchup.jpg" alt="" width="800" height="500" loading="lazy">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/sketchup.jpg" alt="" width="640" height="262" loading="lazy">
               <span class="course-card__level">Basic to Advanced</span>
               <span class="course-card__tool">SketchUp Pro</span>
             </div>
             <div class="course-card__body">
               <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
               <h3 class="course-card__title">SketchUp Pro: Interior &amp; Exterior 3D Modelling</h3>
-              <ul class="course-card__topics"><li>3D Modelling</li><li>Interior</li><li>Exterior</li><li>LayOut &amp; Shop Drawings</li><li>Rendering</li></ul>
+              <ul class="course-card__topics"><li>3D Modeling</li><li>Materials &amp; Textures</li><li>Components &amp; Plugins</li><li>Scenes &amp; Animation</li><li>Rendering</li></ul>
               <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
                 <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
               </ul>
               <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the SketchUp Pro recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+                <div class="price__enquire"><small>Course fee</small><strong>₹1,500 <del>₹10,000</del></strong></div>
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-id="course-sketchup" data-name="SketchUp Pro Course"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-cat="design" style="--c: #8b5cf6;">
             <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/enscape.jpg" alt="" width="800" height="500" loading="lazy">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/enscape.jpg" alt="" width="640" height="262" loading="lazy">
               <span class="course-card__level">Basic to Advanced</span>
               <span class="course-card__tool">Enscape</span>
             </div>
             <div class="course-card__body">
               <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
               <h3 class="course-card__title">Enscape: Real-Time Rendering &amp; Walkthroughs</h3>
-              <ul class="course-card__topics"><li>Real-time Rendering</li><li>Interior &amp; Exterior</li><li>Walkthrough &amp; Animation</li><li>Lighting</li></ul>
+              <ul class="course-card__topics"><li>Real-time Rendering</li><li>Lighting &amp; Environment</li><li>Walkthrough &amp; Animation</li><li>VR</li></ul>
               <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
                 <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
               </ul>
               <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the Enscape recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+                <div class="price__enquire"><small>Course fee</small><strong>₹1,500 <del>₹10,000</del></strong></div>
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-id="course-enscape" data-name="Enscape Course"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-cat="design" style="--c: #eab308;">
             <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/lumion.jpg" alt="" width="800" height="500" loading="lazy">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/lumion.jpg" alt="" width="640" height="262" loading="lazy">
               <span class="course-card__level">Basic to Advanced</span>
               <span class="course-card__tool">Lumion</span>
             </div>
             <div class="course-card__body">
               <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
               <h3 class="course-card__title">Lumion: Rendering, Landscape &amp; Animation</h3>
-              <ul class="course-card__topics"><li>Exterior Rendering</li><li>Interior Rendering</li><li>Landscape</li><li>Animation</li></ul>
+              <ul class="course-card__topics"><li>3D Scene Setup</li><li>Lighting &amp; Atmosphere</li><li>Nature &amp; Environment</li><li>Animation</li></ul>
               <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
                 <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
               </ul>
               <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the Lumion recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card" data-cat="structural" style="--c: #22c55e;">
-            <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/etabs.jpg" alt="" width="800" height="500" loading="lazy">
-              <span class="course-card__level">Basic to Advanced</span>
-              <span class="course-card__tool">ETABS</span>
-            </div>
-            <div class="course-card__body">
-              <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
-              <h3 class="course-card__title">ETABS: Building Analysis &amp; RC Design</h3>
-              <ul class="course-card__topics"><li>Modelling</li><li>Static &amp; Dynamic</li><li>Wind &amp; Seismic</li><li>RC Design</li><li>Reports</li></ul>
-              <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
-                <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
-              </ul>
-              <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the ETABS recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card" data-cat="structural" style="--c: #0ea5e9;">
-            <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/staad.jpg" alt="" width="800" height="500" loading="lazy">
-              <span class="course-card__level">Basic to Advanced</span>
-              <span class="course-card__tool">STAAD.Pro</span>
-            </div>
-            <div class="course-card__body">
-              <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
-              <h3 class="course-card__title">STAAD.Pro: Structural Analysis &amp; Design</h3>
-              <ul class="course-card__topics"><li>Modelling</li><li>Dead, Live, Wind &amp; Seismic Loads</li><li>Analysis</li><li>RC Design</li></ul>
-              <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
-                <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
-              </ul>
-              <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the STAAD.Pro recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+                <div class="price__enquire"><small>Course fee</small><strong>₹1,500 <del>₹10,000</del></strong></div>
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-id="course-lumion" data-name="Lumion Course"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
               </div>
             </div>
           </article>
 
           <article class="course-card" data-cat="structural" style="--c: #14b8a6;">
             <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/tekla.jpg" alt="" width="800" height="500" loading="lazy">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/tekla.jpg" alt="" width="640" height="263" loading="lazy">
               <span class="course-card__level">Basic to Advanced</span>
               <span class="course-card__tool">Tekla Structures</span>
             </div>
             <div class="course-card__body">
               <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
               <h3 class="course-card__title">Tekla Structures: Steel &amp; RCC Detailing</h3>
-              <ul class="course-card__topics"><li>BIM Modelling</li><li>Connections</li><li>GA &amp; Shop Drawings</li><li>BOM</li><li>Clash Check</li></ul>
+              <ul class="course-card__topics"><li>3D Modelling</li><li>Steel &amp; RCC</li><li>Detailing &amp; Drawings</li><li>BIM Workflow</li></ul>
               <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
                 <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
               </ul>
               <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the Tekla Structures recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+                <div class="price__enquire"><small>Course fee</small><strong>₹3,000</strong></div>
+                <button type="button" class="btn btn--primary btn--sm add-to-cart" data-id="course-tekla" data-name="Tekla Structures Course"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
               </div>
             </div>
           </article>
 
-          <article class="course-card" data-cat="planning" style="--c: #ec4899;">
+          <article class="course-card course-card--soon" data-cat="structural" style="--c: #22c55e;">
             <div class="course-card__thumb">
-              <img class="course-card__img" src="images/software/primavera.jpg" alt="" width="800" height="500" loading="lazy">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/etabs.jpg" alt="" width="640" height="262" loading="lazy">
+              <span class="course-card__soon"><i class="fa-regular fa-clock"></i> Coming soon</span>
+              <span class="course-card__level">Basic to Advanced</span>
+              <span class="course-card__tool">ETABS</span>
+            </div>
+            <div class="course-card__body">
+              <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
+              <h3 class="course-card__title">ETABS: Building Analysis &amp; RC Design</h3>
+              <ul class="course-card__topics"><li>Building Modelling</li><li>Load Assignments</li><li>Analysis &amp; Design</li><li>Seismic Design</li><li>Reports</li></ul>
+              <ul class="course-card__meta">
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
+                <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
+              </ul>
+              <div class="course-card__footer">
+                <div class="price__enquire"><small>Status</small><strong>Coming soon</strong></div>
+                <a href="courses.html#etabs" class="btn btn--outline btn--sm"><i class="fa-regular fa-bell"></i> Notify me</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card course-card--soon" data-cat="structural" style="--c: #0ea5e9;">
+            <div class="course-card__thumb">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/staad.jpg" alt="" width="640" height="262" loading="lazy">
+              <span class="course-card__soon"><i class="fa-regular fa-clock"></i> Coming soon</span>
+              <span class="course-card__level">Basic to Advanced</span>
+              <span class="course-card__tool">STAAD.Pro</span>
+            </div>
+            <div class="course-card__body">
+              <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
+              <h3 class="course-card__title">STAAD.Pro: Structural Analysis &amp; Design</h3>
+              <ul class="course-card__topics"><li>Structural Modelling</li><li>Load Assignments</li><li>Steel &amp; RCC</li><li>IS Codes</li><li>Reports</li></ul>
+              <ul class="course-card__meta">
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
+                <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
+              </ul>
+              <div class="course-card__footer">
+                <div class="price__enquire"><small>Status</small><strong>Coming soon</strong></div>
+                <a href="courses.html#staad" class="btn btn--outline btn--sm"><i class="fa-regular fa-bell"></i> Notify me</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="course-card course-card--soon" data-cat="planning" style="--c: #ec4899;">
+            <div class="course-card__thumb">
+              <img class="course-card__img course-card__img--banner" src="images/courses/thumbs/primavera.jpg" alt="" width="640" height="262" loading="lazy">
+              <span class="course-card__soon"><i class="fa-regular fa-clock"></i> Coming soon</span>
               <span class="course-card__level">Basic to Advanced</span>
               <span class="course-card__tool">Primavera P6</span>
             </div>
             <div class="course-card__body">
               <span class="course-card__lang"><i class="fa-solid fa-language"></i> Kannada &amp; English</span>
               <h3 class="course-card__title">Primavera P6: Project Planning &amp; Scheduling</h3>
-              <ul class="course-card__topics"><li>WBS</li><li>Resources</li><li>Scheduling &amp; Baseline</li><li>EVM</li><li>Reports</li></ul>
+              <ul class="course-card__topics"><li>Planning &amp; Scheduling</li><li>Resources</li><li>Cost Control</li><li>Progress Tracking</li><li>Risk Management</li></ul>
               <ul class="course-card__meta">
-                <li><i class="fa-solid fa-infinity"></i> Lifetime access</li>
+                <li><i class="fa-regular fa-calendar-days"></i> 6 months access</li>
                 <li><i class="fa-regular fa-file-lines"></i> Practice files</li>
               </ul>
               <div class="course-card__footer">
-                <div class="price__enquire"><small>Course fee</small><strong>On enquiry</strong></div>
-                <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--whatsapp btn--sm" data-wa="Hi Civil CAD Academy, I'd like the fee details for the Primavera P6 recorded course."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
+                <div class="price__enquire"><small>Status</small><strong>Coming soon</strong></div>
+                <a href="courses.html#primavera" class="btn btn--outline btn--sm"><i class="fa-regular fa-bell"></i> Notify me</a>
               </div>
             </div>
           </article>
@@ -619,6 +442,129 @@
 
         <div class="section__foot">
           <a href="courses.html" class="btn btn--outline btn--lg">View Full Course Details <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROGRAMS (OFFLINE & ONLINE) ========== -->
+    <section class="section categories" id="programs" aria-labelledby="programsTitle">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__tag">Offline &amp; Online Programs</span>
+          <h2 class="section__title" id="programsTitle">Job-Ready <span>Training Programs</span></h2>
+          <p class="section__text">Hands-on classroom and field training at our Ballari centre, plus live online programs. Taught in Kannada &amp; English, with real projects from day one.</p>
+        </div>
+
+        <div class="categories__grid">
+          <article class="category-card">
+            <a href="programs.html#interior-design" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/interior-design.jpg" alt="" width="640" height="269" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline</span><span class="program-card__mode program-card__mode--online">Online</span></span>
+            <h3><a href="programs.html#interior-design">Interior Design</a></h3>
+            <p>Design concepts, 2D drafting, 3D modelling, realistic rendering and live residential &amp; commercial projects.</p>
+            <div class="program-card__tags"><span>AutoCAD</span><span>SketchUp</span><span>Enscape</span><span>Lumion</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹20,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#interior-design" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-interior-design" data-name="Interior Design Training Program"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#building-mastery" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/building-mastery.jpg" alt="" width="640" height="262" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline</span><span class="program-card__mode program-card__mode--online">Online</span></span>
+            <h3><a href="programs.html#building-mastery">Building Mastery</a></h3>
+            <p>Building planning, structural design, construction drawings, cost estimation, materials and green building concepts.</p>
+            <div class="program-card__tags"><span>Planning</span><span>Structural Design</span><span>Estimation</span><span>Green Building</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹25,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#building-mastery" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-building-mastery" data-name="Building Mastery Program"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#estimation" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/estimation.jpg" alt="" width="640" height="262" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline</span><span class="program-card__mode program-card__mode--online">Online</span></span>
+            <h3><a href="programs.html#estimation">Estimation &amp; BOQ</a></h3>
+            <p>Measurement methods, rate analysis, BOQ preparation, material calculations, tender &amp; billing on real projects.</p>
+            <div class="program-card__tags"><span>BOQ</span><span>Rate Analysis</span><span>Billing</span><span>Excel</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹15,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#estimation" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-estimation" data-name="Quantity Estimation &amp; BOQ Preparation"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#quantity-surveying" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/quantity-surveying.jpg" alt="" width="640" height="263" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline</span><span class="program-card__mode program-card__mode--online">Online</span></span>
+            <h3><a href="programs.html#quantity-surveying">Quantity Surveying</a></h3>
+            <p>Measurement, BBS &amp; BOQ, cost estimation, tender &amp; contract management, valuation and cost control.</p>
+            <div class="program-card__tags"><span>BBS</span><span>BOQ</span><span>Tendering</span><span>Contracts</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹25,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#quantity-surveying" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-quantity-surveying" data-name="Quantity Surveying Training Program"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#total-station" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/total-station.jpg" alt="" width="640" height="262" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline only</span></span>
+            <h3><a href="programs.html#total-station">Total Station</a></h3>
+            <p>Instrument setup, angle &amp; distance measurement, setting out, topographic survey and data transfer to PC.</p>
+            <div class="program-card__tags"><span>Field Training</span><span>Setting Out</span><span>Topo Survey</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹20,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#total-station" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-total-station" data-name="Total Station Training Program"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#dgps" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/dgps.jpg" alt="" width="640" height="262" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline only</span></span>
+            <h3><a href="programs.html#dgps">DGPS</a></h3>
+            <p>DGPS / GNSS fundamentals, real-time field data collection, post-processing and professional reports.</p>
+            <div class="program-card__tags"><span>GNSS</span><span>Field Projects</span><span>Post-processing</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹20,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#dgps" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-dgps" data-name="DGPS Training Program"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#project-management" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/project-management.jpg" alt="" width="640" height="262" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline only</span></span>
+            <h3><a href="programs.html#project-management">Construction Project Management</a></h3>
+            <p>Planning &amp; scheduling, cost and resource management, site execution, quality control &amp; safety, reporting.</p>
+            <div class="program-card__tags"><span>Planning</span><span>Cost Control</span><span>Site Management</span><span>Quality</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price"><small>Fee</small><strong>₹24,000 <del>₹30,000</del></strong></div>
+              <a href="programs.html#project-management" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <button type="button" class="btn btn--primary btn--sm add-to-cart category-card__buy" data-id="program-project-management" data-name="Construction Project Management"><i class="fa-solid fa-bag-shopping"></i> Buy now</button>
+            </div>
+          </article>
+
+          <article class="category-card">
+            <a href="programs.html#bim" class="category-card__media" tabindex="-1" aria-hidden="true"><img class="category-card__banner" src="images/programs/thumbs/bim.jpg" alt="" width="640" height="262" loading="lazy"></a>
+            <span class="program-card__modes"><span class="program-card__mode">Offline</span><span class="program-card__mode program-card__mode--online">Online</span><span class="program-card__mode program-card__mode--soon">Coming soon</span></span>
+            <h3><a href="programs.html#bim">BIM Program</a></h3>
+            <p>BIM workflow, Revit Architecture &amp; Structure, 3D modelling, clash detection, IFC and BIM for construction projects.</p>
+            <div class="program-card__tags"><span>Revit</span><span>Clash Detection</span><span>IFC</span></div>
+            <div class="category-card__foot">
+              <div class="category-card__price category-card__price--soon"><small>Fee</small><strong>Coming soon</strong></div>
+              <a href="programs.html#bim" class="category-card__link">Syllabus <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="programs.html#bim" class="btn btn--outline btn--sm category-card__buy"><i class="fa-regular fa-bell"></i> Notify me</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="batch-strip">
+          <span><i class="fa-regular fa-calendar-check"></i>New batch every month on the <strong>1st &amp; 15th</strong></span>
+          <span><i class="fa-solid fa-hourglass-half"></i>Next batch: <strong data-next-batch>1st &amp; 15th</strong></span>
+          <a href="programs.html#book" class="btn btn--primary btn--sm">Book Your Seat</a>
         </div>
       </div>
     </section>
@@ -648,27 +594,23 @@
               <li><i class="fa-solid fa-check"></i> Real Projects &amp; Case Studies</li>
             </ul>
             <div class="diploma__cta">
-              <a href="diploma.html" class="btn btn--primary btn--lg">View Full Diploma <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="courses.html#diploma" class="btn btn--primary btn--lg">View Diploma &amp; Buy <i class="fa-solid fa-arrow-right"></i></a>
               <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--ghost btn--lg" data-wa="Hi Civil CAD Academy, I'd like details about the Master Diploma in Interior & Architecture Design."><i class="fa-brands fa-whatsapp"></i> Enquire</a>
-              <span class="diploma__mode"><i class="fa-solid fa-video"></i>Live / pre-recorded · Lifetime access</span>
+              <span class="diploma__mode"><i class="fa-solid fa-video"></i>Live / pre-recorded · 6 months access</span>
             </div>
           </div>
 
           <div class="diploma__software">
-            <h3>12 Software Included</h3>
+            <h3>8 Software Included</h3>
             <ul>
               <li><i class="fa-solid fa-compass-drafting"></i><strong>AutoCAD</strong><small>2D &amp; 3D drafting</small></li>
               <li><i class="fa-solid fa-cube"></i><strong>SketchUp Pro</strong><small>3D modelling</small></li>
               <li><i class="fa-solid fa-eye"></i><strong>Enscape</strong><small>Real-time rendering</small></li>
               <li><i class="fa-solid fa-sun"></i><strong>Lumion</strong><small>Rendering &amp; animation</small></li>
-              <li><i class="fa-solid fa-lightbulb"></i><strong>V-Ray</strong><small>Materials &amp; lighting</small></li>
-              <li><i class="fa-solid fa-shapes"></i><strong>3ds Max</strong><small>3D modelling &amp; rendering</small></li>
-              <li><i class="fa-solid fa-building"></i><strong>Revit</strong><small>BIM &amp; documentation</small></li>
               <li><i class="fa-solid fa-city"></i><strong>ETABS</strong><small>Building design</small></li>
               <li><i class="fa-solid fa-cubes"></i><strong>STAAD.Pro</strong><small>Structural analysis</small></li>
               <li><i class="fa-solid fa-industry"></i><strong>Tekla</strong><small>Steel &amp; RCC detailing</small></li>
               <li><i class="fa-solid fa-diagram-project"></i><strong>Primavera P6</strong><small>Project planning</small></li>
-              <li><i class="fa-solid fa-image"></i><strong>Photoshop</strong><small>Post-production</small></li>
             </ul>
           </div>
         </div>
@@ -687,6 +629,34 @@
 
         <div class="software__grid">
           <article class="product-card product-card--featured">
+            <img class="product-card__media" src="images/toolkit/thumbs/dimensions-handbook.jpg" alt="" width="640" height="262" loading="lazy">
+            <span class="product-card__ribbon">Featured</span>
+            <div class="product-card__head">
+              <span class="product-card__icon"><i class="fa-solid fa-ruler-combined"></i></span>
+              <div>
+                <span class="product-card__cat">Guides &amp; Checklists</span>
+                <h3>Interior Design Dimensions Handbook</h3>
+              </div>
+            </div>
+            <p class="product-card__desc">A 38+ page handbook of standard room, furniture and fixture dimensions for everyday design work.</p>
+            <ul class="product-card__features">
+              <li><i class="fa-solid fa-check"></i> Room-wise standard dimensions</li>
+              <li><i class="fa-solid fa-check"></i> Furniture, kitchen &amp; wardrobe sizes</li>
+              <li><i class="fa-solid fa-check"></i> Ceiling, lighting &amp; space planning</li>
+            </ul>
+            <div class="product-card__info">
+              <span class="license license--lifetime"><i class="fa-solid fa-infinity"></i> Lifetime access</span>
+              <span class="platform"><i class="fa-solid fa-file-pdf"></i> PDF</span>
+            </div>
+            <div class="price product-card__price"><strong>₹500</strong> <del>₹3,000</del> <span class="price__off">83% off</span></div>
+            <div class="product-card__actions">
+              <button class="btn btn--primary add-to-cart" data-id="dimensions-handbook" data-name="Interior Design Dimensions Handbook"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
+              <a href="toolkit.html?kit=dimensions-handbook" class="btn btn--outline">Details</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img class="product-card__media" src="images/toolkit/thumbs/excel-sheets-38.jpg" alt="" width="640" height="262" loading="lazy">
             <span class="product-card__ribbon">Limited Offer</span>
             <div class="product-card__head">
               <span class="product-card__icon"><i class="fa-solid fa-file-excel"></i></span>
@@ -705,7 +675,7 @@
               <span class="license license--lifetime"><i class="fa-solid fa-infinity"></i> Lifetime access</span>
               <span class="platform"><i class="fa-solid fa-file-excel"></i> Excel · PDF</span>
             </div>
-            <div class="price product-card__price"><strong>₹500</strong> <del>₹5,000</del> <span class="price__off">90% off</span></div>
+            <div class="price product-card__price"><strong>₹500</strong> <del>₹3,000</del> <span class="price__off">83% off</span></div>
             <div class="product-card__actions">
               <button class="btn btn--primary add-to-cart" data-id="excel-sheets-38" data-name="38+ Civil Engineer Excel Sheets"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
               <a href="toolkit.html" class="btn btn--outline">Details</a>
@@ -713,6 +683,7 @@
           </article>
 
           <article class="product-card">
+            <img class="product-card__media" src="images/toolkit/thumbs/bbs-excel.jpg" alt="" width="640" height="260" loading="lazy">
             <div class="product-card__head">
               <span class="product-card__icon"><i class="fa-solid fa-bars-staggered"></i></span>
               <div>
@@ -730,7 +701,7 @@
               <span class="license license--lifetime"><i class="fa-solid fa-infinity"></i> Lifetime access</span>
               <span class="platform"><i class="fa-solid fa-file-excel"></i> Excel · PDF</span>
             </div>
-            <div class="price product-card__price"><strong>₹500</strong> <del>₹2,999</del> <span class="price__off">83% off</span></div>
+            <div class="price product-card__price"><strong>₹500</strong> <del>₹3,000</del> <span class="price__off">83% off</span></div>
             <div class="product-card__actions">
               <button class="btn btn--primary add-to-cart" data-id="bbs-excel" data-name="BBS Excel Sheets"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
               <a href="toolkit.html" class="btn btn--outline">Details</a>
@@ -738,6 +709,7 @@
           </article>
 
           <article class="product-card">
+            <img class="product-card__media" src="images/toolkit/thumbs/interior-drawings.jpg" alt="" width="640" height="262" loading="lazy">
             <div class="product-card__head">
               <span class="product-card__icon"><i class="fa-solid fa-compass-drafting"></i></span>
               <div>
@@ -755,34 +727,9 @@
               <span class="license license--lifetime"><i class="fa-solid fa-infinity"></i> Lifetime access</span>
               <span class="platform"><i class="fa-solid fa-file"></i> DWG · PDF</span>
             </div>
-            <div class="price product-card__price"><strong>₹500</strong></div>
+            <div class="price product-card__price"><strong>₹500</strong> <del>₹3,000</del> <span class="price__off">83% off</span></div>
             <div class="product-card__actions">
               <button class="btn btn--primary add-to-cart" data-id="interior-drawings" data-name="Interior Design Detail Drawings"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
-              <a href="toolkit.html" class="btn btn--outline">Details</a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__head">
-              <span class="product-card__icon"><i class="fa-solid fa-cube"></i></span>
-              <div>
-                <span class="product-card__cat">3D Library</span>
-                <h3>SketchUp 3D Model Library (1000+)</h3>
-              </div>
-            </div>
-            <p class="product-card__desc">1000+ SketchUp models in 15 categories: kitchens, wardrobes, pooja units, ceilings, furniture and elevations.</p>
-            <ul class="product-card__features">
-              <li><i class="fa-solid fa-check"></i> 1000+ SKP models</li>
-              <li><i class="fa-solid fa-check"></i> Textures &amp; image renders</li>
-              <li><i class="fa-solid fa-check"></i> PDF catalogue</li>
-            </ul>
-            <div class="product-card__info">
-              <span class="license license--lifetime"><i class="fa-solid fa-infinity"></i> Lifetime access</span>
-              <span class="platform"><i class="fa-solid fa-cube"></i> SKP</span>
-            </div>
-            <div class="price product-card__price"><strong>₹500</strong> <del>₹2,999</del> <span class="price__off">83% off</span></div>
-            <div class="product-card__actions">
-              <button class="btn btn--primary add-to-cart" data-id="sketchup-1000" data-name="SketchUp 3D Model Library"><i class="fa-solid fa-bag-shopping"></i> Buy Now</button>
               <a href="toolkit.html" class="btn btn--outline">Details</a>
             </div>
           </article>
@@ -799,40 +746,40 @@
       <div class="container">
         <div class="section__head section__head--light">
           <span class="section__tag">Why Choose Us</span>
-          <h2 class="section__title" id="whyTitle">Learn Smarter, <span>Build Better</span></h2>
-          <p class="section__text">Practical, project-based training that takes you from CAD to construction.</p>
+          <h2 class="section__title" id="whyTitle">Why Choose <span>Civil CAD Academy?</span></h2>
+          <p class="section__text">We combine academic excellence with real-world engineering experience.</p>
         </div>
 
         <div class="why__grid">
           <div class="feature-card">
             <span class="feature-card__num">01</span>
+            <span class="feature-card__icon"><i class="fa-solid fa-chalkboard-user"></i></span>
+            <h3>Industry-Expert Faculty</h3>
+            <p>Guidance from professionals who've done it all. Our trainers bring real site and design experience, and clear your doubts as you learn.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__num">02</span>
+            <span class="feature-card__icon"><i class="fa-solid fa-person-digging"></i></span>
+            <h3>Hands-On Learning</h3>
+            <p>Training that feels like the job itself. Work on real drawings, estimates and site tasks, with practice files for every lesson.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__num">03</span>
+            <span class="feature-card__icon"><i class="fa-solid fa-briefcase"></i></span>
+            <h3>Career-Focused Curriculum</h3>
+            <p>Skills that get you hired, not just certified. Every module is built around what construction and design employers need.</p>
+          </div>
+          <div class="feature-card">
+            <span class="feature-card__num">04</span>
             <span class="feature-card__icon"><i class="fa-solid fa-language"></i></span>
             <h3>Kannada &amp; English</h3>
             <p>Learn in the language you're most comfortable with, in class and in every recorded course.</p>
           </div>
           <div class="feature-card">
-            <span class="feature-card__num">02</span>
-            <span class="feature-card__icon"><i class="fa-solid fa-person-digging"></i></span>
-            <h3>Real Project Training</h3>
-            <p>Work on real drawings, estimates and field tasks, not just theory, to build practical skills.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-card__num">03</span>
-            <span class="feature-card__icon"><i class="fa-regular fa-file-lines"></i></span>
-            <h3>Practice Files Included</h3>
-            <p>Every course comes with drawings, sheets and exercise files so you can practise as you learn.</p>
-          </div>
-          <div class="feature-card">
-            <span class="feature-card__num">04</span>
-            <span class="feature-card__icon"><i class="fa-solid fa-infinity"></i></span>
-            <h3>Lifetime Access</h3>
-            <p>Recorded courses are yours for life. Learn anytime, at your own pace, and revisit whenever you need.</p>
-          </div>
-          <div class="feature-card">
             <span class="feature-card__num">05</span>
-            <span class="feature-card__icon"><i class="fa-solid fa-headset"></i></span>
-            <h3>Doubt Support</h3>
-            <p>Stuck on a step? Get your doubts cleared by our trainers so you keep moving forward.</p>
+            <span class="feature-card__icon"><i class="fa-regular fa-calendar-days"></i></span>
+            <h3>6 Months Access</h3>
+            <p>Recorded courses stay open for 6 months. Learn anytime, at your own pace, and revisit lessons whenever you need.</p>
           </div>
           <div class="feature-card">
             <span class="feature-card__num">06</span>
@@ -886,6 +833,57 @@
       </div>
     </section>
 
+    <!-- ========== STUDENT REVIEWS ========== -->
+    <!-- SAMPLE cards: replace each one with a real student review (name, course, rating, their words) and remove its "Sample" badge before going live -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviewsTitle">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__tag">Student Reviews</span>
+          <h2 class="section__title" id="reviewsTitle">What Our <span>Students Say</span></h2>
+          <p class="section__text">Hear from learners who trained with us in Ballari and online.</p>
+        </div>
+
+        <div class="reviews__grid">
+          <article class="review-card">
+            <i class="fa-solid fa-quote-right review-card__mark" aria-hidden="true"></i>
+            <span class="rating__stars" role="img" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+            <p class="review-card__text">[A real student's review of the Interior Design program goes here: 2 to 3 lines about what they learned and how it helped their work.]</p>
+            <div class="review-card__author">
+              <span class="review-card__avatar" aria-hidden="true">S</span>
+              <div><strong>Student name</strong><span>Interior Design Program</span></div>
+              <span class="review-card__sample">Sample</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <i class="fa-solid fa-quote-right review-card__mark" aria-hidden="true"></i>
+            <span class="rating__stars" role="img" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+            <p class="review-card__text">[A real student's review of the AutoCAD course goes here: what they liked about the recorded lessons and Kannada/English teaching.]</p>
+            <div class="review-card__author">
+              <span class="review-card__avatar" aria-hidden="true">S</span>
+              <div><strong>Student name</strong><span>AutoCAD Course</span></div>
+              <span class="review-card__sample">Sample</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <i class="fa-solid fa-quote-right review-card__mark" aria-hidden="true"></i>
+            <span class="rating__stars" role="img" aria-label="5 out of 5 stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+            <p class="review-card__text">[A real student's review of the Total Station program goes here: the field training, the trainers and how it helped them get site work.]</p>
+            <div class="review-card__author">
+              <span class="review-card__avatar" aria-hidden="true">S</span>
+              <div><strong>Student name</strong><span>Total Station Program</span></div>
+              <span class="review-card__sample">Sample</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="section__foot">
+          <a href="mailto:civilcadacademy2026@gmail.com" class="btn btn--outline btn--lg" data-wa="Hi Civil CAD Academy, I'm a student and I'd like to share my review. Course: ___  Rating (out of 5): ___  My review: ___"><i class="fa-regular fa-star"></i> Share your review</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ========== CTA / CONTACT ========== -->
     <section class="cta" id="contact" aria-labelledby="ctaTitle">
       <div class="container">
@@ -931,8 +929,9 @@
           </span>
         </a>
         <p>From CAD to Construction. Classroom programs, recorded software courses and a Pro Toolkit of ready-to-use resources for civil engineers, architects and interior designers.</p>
+        <a href="about.html" class="footer__more">About us <i class="fa-solid fa-arrow-right"></i></a>
         <div class="footer__social">
-          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.instagram.com/civilcadacademy26/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
           <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
           <a href="mailto:civilcadacademy2026@gmail.com" aria-label="WhatsApp" data-wa="Hi Civil CAD Academy, I'd like more details."><i class="fa-brands fa-whatsapp"></i></a>
@@ -946,7 +945,7 @@
           <li><a href="programs.html#online">Online Programs</a></li>
           <li><a href="programs.html#interior-design">Interior Design</a></li>
           <li><a href="programs.html#total-station">Total Station &amp; DGPS</a></li>
-          <li><a href="diploma.html">Master Diploma</a></li>
+          <li><a href="courses.html#diploma">Master Diploma</a></li>
         </ul>
       </div>
 
@@ -975,7 +974,8 @@
       <div class="footer__col footer__contact">
         <h4>Contact Us</h4>
         <ul>
-          <li><i class="fa-solid fa-location-dot"></i> <span>Ballari, Karnataka 583101</span></li>
+          <li><i class="fa-solid fa-location-dot"></i> <span>Shastri Nagar 2nd Cross, Near Pompa Store, SP Circle, Ballari, Karnataka 583103</span></li>
+          <li><i class="fa-solid fa-phone"></i> <a href="tel:+918088200398">+91 80882 00398</a></li>
           <li><i class="fa-solid fa-envelope"></i> <a href="mailto:civilcadacademy2026@gmail.com">civilcadacademy2026@gmail.com</a></li>
           <li><i class="fa-solid fa-globe"></i> <a href="https://www.civilcadacademy.com">www.civilcadacademy.com</a></li>
           <li><i class="fa-regular fa-calendar-check"></i> <span>New batches on the 1st &amp; 15th</span></li>
@@ -1019,6 +1019,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js?v=2"></script>
   <script src="js/auth.js?v=2"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=5"></script>
 </body>
 </html>
